@@ -40,9 +40,12 @@ jobs:
           NEXT_PUBLIC_SITE_URL: "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}"
         run: npm run build
 
+      - name: Add a root 404 page
+        run: cp .next-export/404/index.html .next-export/404.html
+
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: ./out
+          path: ./.next-export
 
   deploy:
     needs: build

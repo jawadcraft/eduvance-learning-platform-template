@@ -5,7 +5,7 @@ export const dynamic = "force-static";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "EDUVANCE · Free LMS & Dashboard Template",
+    name: "EDUVANCE - Free LMS & Dashboard Template",
     short_name: "EDUVANCE",
     description:
       "A free, open-source learning management system and dashboard template built with Next.js.",
