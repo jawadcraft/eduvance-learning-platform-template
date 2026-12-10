@@ -1,0 +1,11 @@
+.workspace-switch-wrap {
+  position: relative;
+}
+.workspace-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: var(--z-popover);
+  transform-origin: top left;
+}

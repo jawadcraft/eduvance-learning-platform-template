@@ -1,0 +1,38 @@
+/* =========================================================
+   EDUVANCE · Theme behavior
+   The data-theme attribute is resolved before paint by a
+   small inline script in the document head.
+   ========================================================= */
+
+html {
+  background: var(--bg);
+}
+
+html.theme-ready body,
+html.theme-ready .theme-surface {
+  transition:
+    background-color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out);
+}
+
+::selection {
+  background: var(--primary);
+  color: var(--primary-contrast);
+}
+
+[data-theme="dark"] ::selection {
+  background: var(--primary);
+  color: var(--primary-contrast);
+}
+
+[data-theme="dark"] img,
+[data-theme="dark"] .cover-art {
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-ready body {
+    transition: none;
+  }
+}

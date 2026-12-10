@@ -1,0 +1,242 @@
+/* =========================================================
+   EDUVANCE · Design tokens
+   Typography, space, shape, motion and semantic color roles.
+   ========================================================= */
+
+:root {
+  /* Type */
+  --font-display: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter Variable", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-md: 1rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.4375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: clamp(1.875rem, 1.35rem + 1.7vw, 2.5rem);
+  --text-4xl: clamp(2.25rem, 1.45rem + 3vw, 3.5rem);
+  --text-5xl: clamp(2.75rem, 1.3rem + 5.4vw, 5rem);
+  --text-6xl: clamp(3.25rem, 1.2rem + 7.4vw, 6.5rem);
+
+  --leading-none: 1;
+  --leading-tight: 1.12;
+  --leading-snug: 1.3;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.7;
+
+  --tracking-tight: -0.03em;
+  --tracking-snug: -0.015em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.08em;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+
+  /* Space · 4px rhythm */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 1.75rem;
+  --space-8: 2rem;
+  --space-9: 2.25rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-14: 3.5rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* Shape */
+  --radius-xs: 5px;
+  --radius-sm: 8px;
+  --radius-md: 11px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-2xl: 24px;
+  --radius-full: 999px;
+
+  /* Layout */
+  --sidebar-w: 264px;
+  --sidebar-w-collapsed: 78px;
+  --topbar-h: 64px;
+  --container: 1200px;
+  --container-wide: 1320px;
+  --app-max: 1560px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+  --dur-slow: 380ms;
+
+  /* Z index */
+  --z-sticky: 40;
+  --z-topbar: 50;
+  --z-drawer: 70;
+  --z-modal: 80;
+  --z-popover: 90;
+  --z-toast: 100;
+  --z-command: 110;
+}
+
+/* ---------------------------------------------------------
+   Light theme · Herbarium
+   Warm paper, deep pine, terracotta and ochre.
+   --------------------------------------------------------- */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f5f3ec;
+  --bg-elevated: #faf8f2;
+  --surface: #ffffff;
+  --surface-2: #faf9f4;
+  --surface-3: #efeee5;
+  --surface-4: #e7e4d8;
+  --sidebar-bg: #fcfbf7;
+  --overlay: rgba(24, 30, 26, 0.44);
+
+  --ink: #1e2620;
+  --ink-2: #55635a;
+  --ink-3: #626f64;
+  --ink-inverse: #ffffff;
+
+  --border: #e5e1d6;
+  --border-strong: #d2cdbf;
+  --border-faint: #f0ede4;
+
+  --primary: #235c46;
+  --primary-strong: #1a4a38;
+  --primary-soft: #e6efe7;
+  --primary-softer: #f2f7f2;
+  --primary-contrast: #ffffff;
+
+  --secondary: #8ca98a;
+  --secondary-soft: #eef3ec;
+
+  --accent: #b96a3f;
+  --accent-strong: #8e4c29;
+  --accent-soft: #f7ece4;
+
+  --success: #2f7d53;
+  --success-soft: #e7f2ea;
+  --warning: #8f6418;
+  --warning-soft: #f8f0de;
+  --danger: #ac3f3a;
+  --danger-soft: #f8e8e6;
+  --info: #3a6986;
+  --info-soft: #e9f0f5;
+
+  --focus-ring: #235c46;
+
+  --shadow-xs: 0 1px 2px rgba(30, 38, 32, 0.05);
+  --shadow-sm: 0 1px 2px rgba(30, 38, 32, 0.04), 0 2px 6px rgba(30, 38, 32, 0.04);
+  --shadow-md: 0 2px 4px rgba(30, 38, 32, 0.03), 0 8px 20px rgba(30, 38, 32, 0.07);
+  --shadow-lg: 0 4px 8px rgba(30, 38, 32, 0.04), 0 20px 44px rgba(30, 38, 32, 0.11);
+  --shadow-pop: 0 12px 40px rgba(30, 38, 32, 0.17);
+
+  --cover-ink: #1e2620;
+  --grid-line: rgba(30, 38, 32, 0.055);
+
+  --chart-1: #235c46;
+  --chart-2: #b96a3f;
+  --chart-3: #c29a3c;
+  --chart-4: #6f8f6e;
+  --chart-5: #5b7d96;
+  --chart-grid: #e9e6dc;
+}
+
+/* ---------------------------------------------------------
+   Dark theme · designed, not inverted
+   --------------------------------------------------------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #11150f;
+  --bg-elevated: #151a13;
+  --surface: #1b211a;
+  --surface-2: #1f261d;
+  --surface-3: #262e23;
+  --surface-4: #2e372a;
+  --sidebar-bg: #141912;
+  --overlay: rgba(4, 7, 5, 0.62);
+
+  --ink: #f0f1e8;
+  --ink-2: #acb5a6;
+  --ink-3: #8c9786;
+  --ink-inverse: #11150f;
+
+  --border: #2c352a;
+  --border-strong: #3c4739;
+  --border-faint: #242c21;
+
+  --primary: #85bc97;
+  --primary-strong: #a0ceaf;
+  --primary-soft: #20372a;
+  --primary-softer: #1a2a20;
+  --primary-contrast: #0e1f16;
+
+  --secondary: #a6c4a0;
+  --secondary-soft: #263423;
+
+  --accent: #de9b72;
+  --accent-strong: #edb08c;
+  --accent-soft: #38281e;
+
+  --success: #6ac08d;
+  --success-soft: #14301f;
+  --warning: #e0b45e;
+  --warning-soft: #33290f;
+  --danger: #e88c86;
+  --danger-soft: #3a1f1d;
+  --info: #86afc9;
+  --info-soft: #1b2a35;
+
+  --focus-ring: #85bc97;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25), 0 2px 8px rgba(0, 0, 0, 0.22);
+  --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.25), 0 10px 26px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 6px 12px rgba(0, 0, 0, 0.28), 0 24px 56px rgba(0, 0, 0, 0.42);
+  --shadow-pop: 0 16px 48px rgba(0, 0, 0, 0.55);
+
+  --cover-ink: #f0f1e8;
+  --grid-line: rgba(240, 241, 232, 0.06);
+
+  --chart-1: #85bc97;
+  --chart-2: #de9b72;
+  --chart-3: #e0b45e;
+  --chart-4: #a6c4a0;
+  --chart-5: #86afc9;
+  --chart-grid: #2c352a;
+}
+
+/* Workspace accents · shared system, distinct rooms */
+[data-role="student"] {
+  --role-accent: var(--primary);
+  --role-soft: var(--primary-soft);
+}
+[data-role="instructor"] {
+  --role-accent: var(--accent-strong);
+  --role-soft: var(--accent-soft);
+}
+[data-role="admin"] {
+  --role-accent: var(--warning);
+  --role-soft: var(--warning-soft);
+}
+:root {
+  --role-accent: var(--primary);
+  --role-soft: var(--primary-soft);
+}

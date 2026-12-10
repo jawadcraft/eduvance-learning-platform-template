@@ -1,0 +1,781 @@
+import type { Course, CourseModule, LessonType } from "@/types";
+
+type LessonSeed = [title: string, type: LessonType, duration: string];
+interface ModuleSeed {
+  title: string;
+  summary: string;
+  lessons: LessonSeed[];
+}
+
+function buildModules(courseId: string, seeds: ModuleSeed[]): CourseModule[] {
+  return seeds.map((seed, moduleIndex) => ({
+    id: `${courseId}-m${moduleIndex + 1}`,
+    title: seed.title,
+    summary: seed.summary,
+    lessons: seed.lessons.map(([title, type, duration], lessonIndex) => ({
+      id: `${courseId}-m${moduleIndex + 1}-l${lessonIndex + 1}`,
+      title,
+      type,
+      duration,
+      isPreview: moduleIndex === 0 && lessonIndex === 0,
+    })),
+  }));
+}
+
+export const courses: Course[] = [
+  {
+    id: "crs-1",
+    slug: "design-systems-that-scale",
+    title: "Design Systems That Scale",
+    subtitle: "Build a component system your team actually uses.",
+    description:
+      "Most design systems die in a Figma file. This course is about the other part: making a shared language that survives real product pressure. You will audit an interface, define tokens with intent, build components that hold up across states, and write documentation people read. Every module ends with an artifact you can bring to your team.",
+    category: "Design",
+    level: "Intermediate",
+    price: 89,
+    originalPrice: 129,
+    rating: 4.9,
+    reviewCount: 642,
+    studentCount: 8420,
+    durationHours: 14,
+    instructorId: "ins-1",
+    status: "published",
+    tags: ["Design Systems", "Figma", "Design Tokens", "Documentation"],
+    objectives: [
+      "Audit an existing interface and find the real inconsistencies",
+      "Build a semantic token architecture for color, type, and space",
+      "Design components that handle states, slots, and edge cases",
+      "Write documentation that shortens decisions instead of repeating them",
+    ],
+    requirements: [
+      "Comfort with Figma or a similar design tool",
+      "Some experience shipping interfaces with a team",
+      "No coding required, though CSS literacy helps",
+    ],
+    modules: buildModules("crs-1", [
+      {
+        title: "Foundations of a system",
+        summary: "Move past the style guide and define what a system is for.",
+        lessons: [
+          ["Why systems beat style guides", "video", "08:12"],
+          ["Auditing an interface inventory", "video", "12:38"],
+          ["Naming things you will live with", "reading", "10 min"],
+          ["Module check: the language of systems", "quiz", "6 questions"],
+        ],
+      },
+      {
+        title: "Tokens and decisions",
+        summary: "Encode design decisions so they can travel across tools.",
+        lessons: [
+          ["From colors to semantic tokens", "video", "14:05"],
+          ["Type scales that survive real content", "video", "11:24"],
+          ["Spacing, radius, and the quiet decisions", "reading", "12 min"],
+          ["Practice: build a token set", "assignment", "45 min"],
+        ],
+      },
+      {
+        title: "Components that hold",
+        summary: "Design for the states and situations you did not imagine.",
+        lessons: [
+          ["Anatomy of a durable component", "video", "16:20"],
+          ["States, slots, and edge cases", "video", "13:47"],
+          ["Documentation people read", "reading", "9 min"],
+          ["Shipping and governance", "video", "10:15"],
+        ],
+      },
+    ]),
+    updatedAt: "2026-11-02",
+    accent: "#235C46",
+    cover: 1,
+    bestseller: true,
+  },
+  {
+    id: "crs-2",
+    slug: "data-storytelling-with-python",
+    title: "Data Storytelling with Python",
+    subtitle: "Turn analysis into decisions people can defend.",
+    description:
+      "A chart is an argument. This course teaches the full path from a messy dataset to a clear recommendation: framing the question, cleaning without losing meaning, choosing comparisons, annotating honestly, and presenting a decision memo that survives pushback. You will work in Python with real, imperfect data.",
+    category: "Data Science",
+    level: "Intermediate",
+    price: 99,
+    rating: 4.8,
+    reviewCount: 512,
+    studentCount: 6230,
+    durationHours: 16,
+    instructorId: "ins-2",
+    status: "published",
+    tags: ["Python", "Pandas", "Visualization", "Communication"],
+    objectives: [
+      "Frame an analysis around a decision rather than a dataset",
+      "Clean and explore data while preserving its story",
+      "Choose and annotate charts that make a specific argument",
+      "Deliver a decision memo and handle skeptical questions",
+    ],
+    requirements: [
+      "Basic Python syntax",
+      "Familiarity with notebooks is helpful",
+      "No statistics background required beyond curiosity",
+    ],
+    modules: buildModules("crs-2", [
+      {
+        title: "The analysis behind the story",
+        summary: "Start with the decision, then earn the data.",
+        lessons: [
+          ["Start with the decision", "video", "07:52"],
+          ["Cleaning without losing the plot", "video", "13:10"],
+          ["Descriptive stats that earn trust", "reading", "11 min"],
+          ["Checkpoint: frame the question", "quiz", "5 questions"],
+        ],
+      },
+      {
+        title: "Charts as arguments",
+        summary: "Make every visual choice carry meaning.",
+        lessons: [
+          ["Choose the comparison, not the chart", "video", "12:44"],
+          ["Color with a job to do", "video", "09:36"],
+          ["Annotation is the analysis", "video", "14:02"],
+          ["Practice: rebuild a bad chart", "assignment", "60 min"],
+        ],
+      },
+      {
+        title: "Delivering it",
+        summary: "From notebook to a room full of stakeholders.",
+        lessons: [
+          ["The one-slide summary", "video", "08:30"],
+          ["Handling pushback with data", "video", "11:18"],
+          ["Notebooks, dashboards, and memos", "reading", "10 min"],
+          ["Final: present a decision memo", "assignment", "90 min"],
+        ],
+      },
+    ]),
+    updatedAt: "2026-10-18",
+    accent: "#6F8F6E",
+    cover: 2,
+    bestseller: true,
+  },
+  {
+    id: "crs-3",
+    slug: "fullstack-engineering-with-nextjs",
+    title: "Fullstack Engineering with Next.js",
+    subtitle: "Architecture, data flow, and shipping software that lasts.",
+    description:
+      "A production-focused tour of building fullstack applications with Next.js and TypeScript. Rather than a feature checklist, this course follows a single application from architecture decisions through data flow, forms, caching, performance, accessibility, and deployment. You will finish with an authenticated dashboard and a set of habits that scale beyond the tutorial.",
+    category: "Development",
+    level: "Advanced",
+    price: 119,
+    originalPrice: 149,
+    rating: 4.9,
+    reviewCount: 438,
+    studentCount: 5120,
+    durationHours: 18,
+    instructorId: "ins-3",
+    status: "published",
+    tags: ["Next.js", "TypeScript", "React", "Performance"],
+    objectives: [
+      "Choose server and client boundaries deliberately",
+      "Model typed data flow from database to interface",
+      "Build validated, accessible forms and interactions",
+      "Set performance budgets and keep them in CI",
+    ],
+    requirements: [
+      "Solid React fundamentals",
+      "Comfort with TypeScript basics",
+      "Some experience with HTTP and APIs",
+    ],
+    modules: buildModules("crs-3", [
+      {
+        title: "The architecture baseline",
+        summary: "Decide what runs where, and why.",
+        lessons: [
+          ["App Router mental model", "video", "10:20"],
+          ["Server vs client boundaries", "video", "14:15"],
+          ["Typed data flow end to end", "reading", "12 min"],
+          ["Knowledge check", "quiz", "6 questions"],
+        ],
+      },
+      {
+        title: "Data and state",
+        summary: "Make data move without making a mess.",
+        lessons: [
+          ["Caching and revalidation", "video", "15:42"],
+          ["Forms that validate themselves", "video", "12:08"],
+          ["Client state where it belongs", "reading", "10 min"],
+          ["Build: an authenticated dashboard", "assignment", "120 min"],
+        ],
+      },
+      {
+        title: "Ship it",
+        summary: "The unglamorous work between demo and product.",
+        lessons: [
+          ["Performance budgets that stick", "video", "11:50"],
+          ["Accessibility as a build step", "video", "09:25"],
+          ["Observability after launch", "reading", "8 min"],
+          ["Final review and deploy", "assignment", "90 min"],
+        ],
+      },
+    ]),
+    updatedAt: "2026-11-20",
+    accent: "#AC3F3A",
+    cover: 3,
+  },
+  {
+    id: "crs-4",
+    slug: "behavioral-economics-for-product-teams",
+    title: "Behavioral Economics for Product Teams",
+    subtitle: "Design for how people decide, not how you wish they would.",
+    description:
+      "People do not evaluate your product like a spreadsheet. They compare, avoid losses, follow defaults, and decide in a hurry. This course gives product teams a working vocabulary for those patterns, a set of ethical guardrails, and practical research methods to test what actually changes behavior.",
+    category: "Business",
+    level: "Beginner",
+    price: 69,
+    rating: 4.7,
+    reviewCount: 318,
+    studentCount: 4310,
+    durationHours: 10,
+    instructorId: "ins-4",
+    status: "published",
+    tags: ["Behavioral Science", "Product", "Research", "Ethics"],
+    objectives: [
+      "Explain the core biases that matter for product decisions",
+      "Recognize dark patterns and design ethical alternatives",
+      "Choose research methods that fit a behavioral question",
+      "Measure behavior change without fooling yourself",
+    ],
+    requirements: ["No prior background in economics or psychology", "A product, design, or research context helps"],
+    modules: buildModules("crs-4", [
+      {
+        title: "How decisions actually happen",
+        summary: "A working model of human choice, without the folklore.",
+        lessons: [
+          ["Two systems, one brain", "video", "08:44"],
+          ["Losses, anchors, and defaults", "video", "12:12"],
+          ["Where intuition fails", "reading", "10 min"],
+          ["Checkpoint", "quiz", "5 questions"],
+        ],
+      },
+      {
+        title: "Designing for better choices",
+        summary: "Choice architecture with a conscience.",
+        lessons: [
+          ["Choice architecture in products", "video", "13:05"],
+          ["Ethics of influence", "video", "10:38"],
+          ["Research methods that fit", "reading", "9 min"],
+          ["Practice: redesign an onboarding", "assignment", "60 min"],
+        ],
+      },
+      {
+        title: "Measuring behavior",
+        summary: "Evidence that survives a skeptical colleague.",
+        lessons: [
+          ["Metrics that don't lie", "video", "11:20"],
+          ["Running honest experiments", "video", "14:16"],
+          ["When to stop testing", "reading", "7 min"],
+          ["Final case study", "assignment", "75 min"],
+        ],
+      },
+    ]),
+    updatedAt: "2026-09-28",
+    accent: "#8F6418",
+    cover: 4,
+  },
+  {
+    id: "crs-5",
+    slug: "brand-voice-and-editorial-strategy",
+    title: "Brand Voice & Editorial Strategy",
+    subtitle: "Sound like yourself, everywhere, on purpose.",
+    description:
+      "Voice is not a list of adjectives on a slide. It is a set of decisions repeated until they become recognizable. This course covers finding a voice through listening, writing tone across contexts, editing for clarity, and building an editorial system a team can actually follow.",
+    category: "Marketing",
+    level: "Beginner",
+    price: 59,
+    rating: 4.8,
+    reviewCount: 274,
+    studentCount: 3890,
+    durationHours: 9,
+    instructorId: "ins-5",
+    status: "published",
+    tags: ["Brand Voice", "Copywriting", "Editorial", "Microcopy"],
+    objectives: [
+      "Distinguish voice from tone and use both deliberately",
+      "Write microcopy that respects the reader's situation",
+      "Build voice principles that guide real decisions",
+      "Create a lightweight editorial toolkit for a team",
+    ],
+    requirements: ["No formal writing background needed", "Bring a product or brand you care about"],
+    modules: buildModules("crs-5", [
+      {
+        title: "Finding the voice",
+        summary: "Listen first, then define.",
+        lessons: [
+          ["What voice is (and isn't)", "video", "07:30"],
+          ["Listening before writing", "video", "09:55"],
+          ["Voice principles that guide decisions", "reading", "8 min"],
+          ["Exercise: audit five brands", "assignment", "40 min"],
+        ],
+      },
+      {
+        title: "Writing it",
+        summary: "Craft at the sentence level.",
+        lessons: [
+          ["Tone across contexts", "video", "11:04"],
+          ["Microcopy with consequence", "video", "08:47"],
+          ["Editing ruthlessly", "reading", "10 min"],
+          ["Practice: rewrite a checkout", "assignment", "45 min"],
+        ],
+      },
+      {
+        title: "Scaling it",
+        summary: "Make the voice survive your teammates.",
+        lessons: [
+          ["Editorial guidelines people use", "video", "10:12"],
+          ["Training a team to sound like itself", "video", "09:18"],
+          ["Measuring clarity", "reading", "6 min"],
+          ["Final: build a voice toolkit", "assignment", "60 min"],
+        ],
+      },
+    ]),
+    updatedAt: "2026-10-05",
+    accent: "#5B7D96",
+    cover: 1,
+  },
+  {
+    id: "crs-6",
+    slug: "linear-algebra-intuitively",
+    title: "Linear Algebra, Intuitively",
+    subtitle: "See the structure before you memorize the notation.",
+    description:
+      "Linear algebra is the language of transformation, and most courses start with the grammar instead of the story. Here you will build geometric intuition first: vectors as movement, matrices as actions, and eigenvectors as the directions that refuse to change. Proofs come later, when they feel inevitable.",
+    category: "Mathematics",
+    level: "Intermediate",
+    price: 0,
+    rating: 4.9,
+    reviewCount: 1102,
+    studentCount: 14300,
+    durationHours: 12,
+    instructorId: "ins-6",
+    status: "published",
+    tags: ["Mathematics", "Linear Algebra", "Visualization"],
+    objectives: [
+      "Reason geometrically about vectors and transformations",
+      "Read a matrix as an action rather than a table",
+      "Understand determinants, inverses, and eigenvalues",
+      "Connect the theory to graphics, data, and dynamics",
+    ],
+    requirements: ["High school algebra", "Willingness to draw things on paper"],
+    modules: buildModules("crs-6", [
+      {
+        title: "Vectors as movement",
+        summary: "Start with pictures you can trust.",
+        lessons: [
+          ["What a vector really is", "video", "09:14"],
+          ["Addition and scaling visually", "video", "11:26"],
+          ["Dot products and the idea of projection", "reading", "12 min"],
+          ["Checkpoint", "quiz", "5 questions"],
+        ],
+      },
+      {
+        title: "Matrices as transformations",
+        summary: "The matrix is the verb.",
+        lessons: [
+          ["Seeing a matrix as an action", "video", "13:40"],
+          ["Composition and inverse", "video", "12:05"],
+          ["Determinants without fear", "reading", "10 min"],
+          ["Practice set", "assignment", "45 min"],
+        ],
+      },
+      {
+        title: "Eigen-everything",
+        summary: "Stable directions and why anyone cares.",
+        lessons: [
+          ["Eigenvectors as stable directions", "video", "14:22"],
+          ["Why powers of matrices matter", "video", "10:50"],
+          ["Applications: graphics, data, dynamics", "reading", "8 min"],
+          ["Final problem set", "assignment", "60 min"],
+        ],
+      },
+    ]),
+    updatedAt: "2026-08-14",
+    accent: "#2F7D53",
+    cover: 2,
+    bestseller: true,
+  },
+  {
+    id: "crs-7",
+    slug: "designing-ai-products",
+    title: "Designing AI Products",
+    subtitle: "Make intelligent software legible, trustworthy, and useful.",
+    description:
+      "AI features fail in the seams: unclear expectations, invisible failure, and interfaces that pretend the model is a person. This course is about designing the seams well. You will map uncertainty, design honest progress and failure states, evaluate what you shipped, and write about limitations without burying them.",
+    category: "Artificial Intelligence",
+    level: "Intermediate",
+    price: 95,
+    rating: 4.7,
+    reviewCount: 189,
+    studentCount: 2760,
+    durationHours: 11,
+    instructorId: "ins-7",
+    status: "published",
+    tags: ["AI", "Product Design", "UX", "Evaluation"],
+    objectives: [
+      "Map model uncertainty onto interface behavior",
+      "Design failure, empty, and progress states that build trust",
+      "Evaluate AI features with meaningful criteria",
+      "Communicate limitations clearly and honestly",
+    ],
+    requirements: ["Experience designing or building digital products", "No machine learning background required"],
+    modules: buildModules("crs-7", [
+      {
+        title: "Designing with uncertainty",
+        summary: "The model is a material with opinions.",
+        lessons: [
+          ["What models are bad at", "video", "08:18"],
+          ["Mental models and trust", "video", "11:44"],
+          ["Failure states as first-class UI", "reading", "9 min"],
+          ["Checkpoint", "quiz", "5 questions"],
+        ],
+      },
+      {
+        title: "Interfaces for intelligence",
+        summary: "Make the system's behavior observable.",
+        lessons: [
+          ["Prompts as inputs, not commands", "video", "10:36"],
+          ["Latency, progress, and honesty", "video", "09:52"],
+          ["Evaluating what you shipped", "reading", "11 min"],
+          ["Practice: redesign an AI flow", "assignment", "60 min"],
+        ],
+      },
+      {
+        title: "Responsibility",
+        summary: "The decisions that outlive the demo.",
+        lessons: [
+          ["Data, privacy, and consent", "video", "12:10"],
+          ["Bias is a product decision", "video", "10:05"],
+          ["Writing about limitations", "reading", "7 min"],
+          ["Final critique", "assignment", "45 min"],
+        ],
+      },
+    ]),
+    updatedAt: "2026-11-11",
+    accent: "#235C46",
+    cover: 3,
+  },
+  {
+    id: "crs-8",
+    slug: "financial-modeling-for-founders",
+    title: "Financial Modeling for Founders",
+    subtitle: "A model you can defend, in a room that asks hard questions.",
+    description:
+      "Most startup models are elaborate fiction. This course builds the opposite: a small set of defensible drivers, three statements that connect, honest runway math, and sensitivity analysis that tells you what actually matters. You will leave with a twelve-month model and the memo that explains it.",
+    category: "Business",
+    level: "Intermediate",
+    price: 109,
+    originalPrice: 139,
+    rating: 4.8,
+    reviewCount: 402,
+    studentCount: 5480,
+    durationHours: 13,
+    instructorId: "ins-8",
+    status: "published",
+    tags: ["Finance", "Fundraising", "Excel", "SaaS Metrics"],
+    objectives: [
+      "Build a driver-based operating model",
+      "Connect income statement, cash flow, and balance sheet",
+      "Calculate runway and burn without wishful thinking",
+      "Present assumptions to investors with clarity",
+    ],
+    requirements: ["Comfort with spreadsheets", "Basic understanding of revenue and costs"],
+    modules: buildModules("crs-8", [
+      {
+        title: "The model skeleton",
+        summary: "Structure before formulas.",
+        lessons: [
+          ["Drivers before formulas", "video", "09:30"],
+          ["Three statements that connect", "video", "16:12"],
+          ["Sanity checks that catch lies", "reading", "10 min"],
+          ["Checkpoint", "quiz", "5 questions"],
+        ],
+      },
+      {
+        title: "Scenarios and sensitivity",
+        summary: "Find out what would have to be true.",
+        lessons: [
+          ["Assumptions you can defend", "video", "12:40"],
+          ["Sensitivity tables without drama", "video", "10:18"],
+          ["Runway and burn honestly", "reading", "9 min"],
+          ["Build: a 12-month model", "assignment", "120 min"],
+        ],
+      },
+      {
+        title: "Telling the story",
+        summary: "Models are communication devices.",
+        lessons: [
+          ["Charts for boards", "video", "08:55"],
+          ["Valuation without theater", "video", "13:24"],
+          ["The memo that goes with it", "reading", "8 min"],
+          ["Final: present your model", "assignment", "60 min"],
+        ],
+      },
+    ]),
+    updatedAt: "2026-10-22",
+    accent: "#8F6418",
+    cover: 4,
+  },
+  {
+    id: "crs-9",
+    slug: "the-psychology-of-learning",
+    title: "The Psychology of Learning",
+    subtitle: "Study with the grain of your memory, not against it.",
+    description:
+      "A practical course built on the research that actually replicates: retrieval practice, spacing, attention, and the messy role of motivation. You will audit your own study habits, design a practice system you can keep, and leave with a more honest model of how learning works.",
+    category: "Psychology",
+    level: "Beginner",
+    price: 0,
+    rating: 4.9,
+    reviewCount: 892,
+    studentCount: 18600,
+    durationHours: 8,
+    instructorId: "ins-9",
+    status: "published",
+    tags: ["Learning Science", "Memory", "Productivity"],
+    objectives: [
+      "Explain how memory formation and retrieval work",
+      "Replace passive review with active practice",
+      "Design a sustainable study routine",
+      "Recognize common learning myths",
+    ],
+    requirements: ["Curiosity about your own learning", "No psychology background required"],
+    modules: buildModules("crs-9", [
+      {
+        title: "Memory, honestly",
+        summary: "The mechanics behind the myths.",
+        lessons: [
+          ["How memory actually forms", "video", "09:48"],
+          ["Retrieval beats rereading", "video", "11:02"],
+          ["The spacing effect in practice", "reading", "8 min"],
+          ["Checkpoint", "quiz", "5 questions"],
+        ],
+      },
+      {
+        title: "Motivation and habits",
+        summary: "Build a practice that survives a bad week.",
+        lessons: [
+          ["Intrinsic vs. manufactured motivation", "video", "10:25"],
+          ["Designing a practice you keep", "video", "09:40"],
+          ["Attention is the real budget", "reading", "7 min"],
+          ["Exercise: audit your study week", "assignment", "30 min"],
+        ],
+      },
+      {
+        title: "Learning in the wild",
+        summary: "Transfer from notes to life.",
+        lessons: [
+          ["Note systems that work with your brain", "video", "08:36"],
+          ["Transfer: using it elsewhere", "video", "10:14"],
+          ["What to do when stuck", "reading", "6 min"],
+          ["Final reflection", "assignment", "30 min"],
+        ],
+      },
+    ]),
+    updatedAt: "2026-07-30",
+    accent: "#6F8F6E",
+    cover: 1,
+    bestseller: true,
+  },
+  {
+    id: "crs-10",
+    slug: "public-speaking-with-presence",
+    title: "Public Speaking with Presence",
+    subtitle: "Attention, structure, and the courage to be brief.",
+    description:
+      "Presence is not charisma and it is not confidence. It is attention, practiced. This course covers breath and pace, opening well, structuring a talk around one idea, slides that support rather than compete, and handling questions without losing the room. You will record, review, and revise a real talk.",
+    category: "Communication",
+    level: "Beginner",
+    price: 49,
+    rating: 4.6,
+    reviewCount: 288,
+    studentCount: 4210,
+    durationHours: 7,
+    instructorId: "ins-10",
+    status: "published",
+    tags: ["Public Speaking", "Storytelling", "Presentation"],
+    objectives: [
+      "Open a talk in a way that earns attention",
+      "Structure a presentation around a single idea",
+      "Use slides as support rather than script",
+      "Handle questions with composure",
+    ],
+    requirements: ["A talk or presentation you want to improve", "A phone or camera for practice"],
+    modules: buildModules("crs-10", [
+      {
+        title: "Presence before polish",
+        summary: "The basics that carry everything else.",
+        lessons: [
+          ["Breath and pace", "video", "08:10"],
+          ["The first thirty seconds", "video", "10:22"],
+          ["Structure that carries an audience", "reading", "8 min"],
+          ["Checkpoint", "quiz", "5 questions"],
+        ],
+      },
+      {
+        title: "Building the talk",
+        summary: "One idea, three moves.",
+        lessons: [
+          ["One idea, three moves", "video", "11:15"],
+          ["Slides that support, not compete", "video", "09:48"],
+          ["Practice with a camera", "reading", "6 min"],
+          ["Record and review", "assignment", "45 min"],
+        ],
+      },
+      {
+        title: "In the room",
+        summary: "Everything that happens after the script.",
+        lessons: [
+          ["Handling questions", "video", "10:05"],
+          ["Nerves as attention", "video", "08:32"],
+          ["Speaking online without disappearing", "reading", "5 min"],
+          ["Final talk", "assignment", "10 min"],
+        ],
+      },
+    ]),
+    updatedAt: "2026-09-12",
+    accent: "#AC3F3A",
+    cover: 2,
+  },
+  {
+    id: "crs-11",
+    slug: "spanish-conversation-foundations",
+    title: "Spanish Conversation Foundations",
+    subtitle: "Speak from the first week, with context that sticks.",
+    durationHours: 15,
+    price: 79,
+    rating: 4.8,
+    reviewCount: 684,
+    studentCount: 9250,
+    description:
+      "A conversation-first Spanish course for people who have tried apps and still freeze. You will practice sounds, survival phrases, everyday exchanges, and the past tense you actually need, with listening practice and short readings that build real comprehension rather than streak anxiety.",
+    category: "Languages",
+    level: "Beginner",
+    instructorId: "ins-11",
+    status: "published",
+    tags: ["Spanish", "Conversation", "Listening"],
+    objectives: [
+      "Hold a simple conversation with confidence",
+      "Understand slow, natural spoken Spanish",
+      "Use present and basic past tenses correctly",
+      "Build a speaking habit that lasts",
+    ],
+    requirements: ["No prior Spanish required", "A willingness to make mistakes out loud"],
+    modules: buildModules("crs-11", [
+      {
+        title: "Sounds and survival",
+        summary: "The small set of things you need first.",
+        lessons: [
+          ["Pronunciation that sticks", "video", "09:20"],
+          ["Greetings and introductions", "video", "11:10"],
+          ["Numbers, time, and the present", "reading", "8 min"],
+          ["Checkpoint", "quiz", "5 questions"],
+        ],
+      },
+      {
+        title: "Everyday conversations",
+        summary: "Getting through a day in the language.",
+        lessons: [
+          ["Ordering, asking, navigating", "video", "12:30"],
+          ["The past tense you need first", "video", "10:45"],
+          ["Listening practice: slow dialogue", "reading", "8 min"],
+          ["Record a dialogue", "assignment", "20 min"],
+        ],
+      },
+      {
+        title: "Confidence",
+        summary: "The long game.",
+        lessons: [
+          ["Mistakes as data", "video", "07:55"],
+          ["Building a speaking habit", "video", "09:12"],
+          ["Reading a short story", "reading", "10 min"],
+          ["Final conversation", "assignment", "15 min"],
+        ],
+      },
+    ]),
+    updatedAt: "2026-11-06",
+    accent: "#5B7D96",
+    cover: 3,
+  },
+  {
+    id: "crs-12",
+    slug: "creative-writing-the-short-form",
+    title: "Creative Writing: The Short Form",
+    subtitle: "Draft, cut, and finish a story worth reading.",
+    description:
+      "Short fiction is a compression exercise. This course moves from the first pressure of an idea through character, scene, point of view, dialogue, and revision, ending with a finished 900-word story. You will also learn to read your own work like an editor, which is the skill that keeps improving after the course ends.",
+    category: "Writing",
+    level: "Beginner",
+    price: 65,
+    rating: 4.7,
+    reviewCount: 197,
+    studentCount: 3110,
+    durationHours: 9,
+    instructorId: "ins-12",
+    status: "published",
+    tags: ["Fiction", "Editing", "Workshop"],
+    objectives: [
+      "Turn a vague idea into a story with pressure",
+      "Write scenes where something changes",
+      "Use point of view deliberately",
+      "Revise by cutting rather than adding",
+    ],
+    requirements: ["No publication experience required", "Willingness to share a short draft"],
+    modules: buildModules("crs-12", [
+      {
+        title: "Where stories start",
+        summary: "Find the tension before the plot.",
+        lessons: [
+          ["Finding the pressure", "video", "08:25"],
+          ["Characters who want something", "video", "10:50"],
+          ["Scene as the unit of change", "reading", "9 min"],
+          ["Checkpoint", "quiz", "5 questions"],
+        ],
+      },
+      {
+        title: "Drafting with intent",
+        summary: "Decisions, not vibes.",
+        lessons: [
+          ["Point of view as a promise", "video", "11:30"],
+          ["Dialogue that does work", "video", "09:44"],
+          ["The shape of a short story", "reading", "8 min"],
+          ["Draft a 900-word story", "assignment", "90 min"],
+        ],
+      },
+      {
+        title: "Revision",
+        summary: "Where the story actually gets written.",
+        lessons: [
+          ["Cutting to the bone", "video", "10:18"],
+          ["Reading like an editor", "video", "08:55"],
+          ["Workshop etiquette", "reading", "5 min"],
+          ["Final portfolio", "assignment", "60 min"],
+        ],
+      },
+    ]),
+    updatedAt: "2026-10-30",
+    accent: "#2F7D53",
+    cover: 4,
+  },
+];
+
+export const courseById = (id: string): Course | undefined => courses.find((course) => course.id === id);
+
+export const courseBySlug = (slug: string): Course | undefined => courses.find((course) => course.slug === slug);
+
+export const coursesByInstructor = (instructorId: string): Course[] =>
+  courses.filter((course) => course.instructorId === instructorId);
+
+export const allLessons = courses.flatMap((course) =>
+  course.modules.flatMap((module) => module.lessons.map((lesson) => ({ ...lesson, courseId: course.id, courseTitle: course.title }))),
+);
+
+export const lessonCount = (course: Course): number =>
+  course.modules.reduce((total, module) => total + module.lessons.length, 0);
+
+export const courseCategories = Array.from(new Set(courses.map((course) => course.category)));

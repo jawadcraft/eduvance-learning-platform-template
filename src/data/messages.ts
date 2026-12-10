@@ -1,0 +1,65 @@
+import type { Conversation } from "@/types";
+
+export const conversations: Conversation[] = [
+  {
+    id: "cnv-1",
+    name: "Zara Siddiqui",
+    role: "Design systems lead",
+    initials: "ZS",
+    accent: "#235C46",
+    lastMessage: "The resource pack is up. Start with the token worksheet.",
+    time: "9:42",
+    unread: 2,
+    messages: [
+      { id: "m1", from: "them", body: "Your audit was well structured. The naming section especially.", time: "9:12" },
+      { id: "m2", from: "me", body: "Thanks. I struggled with whether radius belongs with spacing.", time: "9:18" },
+      { id: "m3", from: "them", body: "It depends on what your team reaches for. Group it by decision, not by CSS property.", time: "9:26" },
+      { id: "m4", from: "them", body: "The resource pack is up. Start with the token worksheet.", time: "9:42" },
+    ],
+  },
+  {
+    id: "cnv-2",
+    name: "Hamza Farooq",
+    role: "Data science instructor",
+    initials: "HF",
+    accent: "#6F8F6E",
+    lastMessage: "I added one note about annotation placement.",
+    time: "Yesterday",
+    unread: 0,
+    messages: [
+      { id: "m1", from: "me", body: "Hi Hamza, quick question about the chart exercise. Should the axis start at zero here?", time: "Yesterday 14:02" },
+      { id: "m2", from: "them", body: "For bars, yes. For a line tracking a small change, a non-zero baseline can be honest if it is labeled clearly.", time: "Yesterday 14:20" },
+      { id: "m3", from: "them", body: "I added one note about annotation placement.", time: "Yesterday 14:22" },
+    ],
+  },
+  {
+    id: "cnv-3",
+    name: "Study Group · Design Systems",
+    role: "6 members",
+    initials: "DS",
+    accent: "#5B7D96",
+    lastMessage: "Hamza: I can share my inventory template tonight.",
+    time: "Mon",
+    unread: 0,
+    messages: [
+      { id: "m1", from: "them", body: "Hamza: Anyone else find the audit section harder than expected?", time: "Mon 17:10" },
+      { id: "m2", from: "me", body: "The hard part was deciding what counts as a duplicate.", time: "Mon 17:14" },
+      { id: "m3", from: "them", body: "Hamza: I can share my inventory template tonight.", time: "Mon 17:20" },
+    ],
+  },
+  {
+    id: "cnv-4",
+    name: "Eduvance Support",
+    role: "Platform support",
+    initials: "ES",
+    accent: "#8F6418",
+    lastMessage: "Your certificate download should work now.",
+    time: "Fri",
+    unread: 1,
+    messages: [
+      { id: "m1", from: "me", body: "My certificate PDF was failing to download yesterday.", time: "Fri 10:05" },
+      { id: "m2", from: "them", body: "Thanks for the details. We found a caching issue on that route.", time: "Fri 11:30" },
+      { id: "m3", from: "them", body: "Your certificate download should work now.", time: "Fri 11:32" },
+    ],
+  },
+];
