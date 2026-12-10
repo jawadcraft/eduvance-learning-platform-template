@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Github } from "lucide-react";
+import { Download } from "lucide-react";
 import { AUTHOR, GITHUB_URL, asset } from "@/lib/site";
 
 const groups = [
@@ -61,7 +61,7 @@ export function MarketingFooter() {
                 · available for custom work
               </span>
               <a href={GITHUB_URL} target="_blank" rel="noreferrer">
-                <Github size={12} aria-hidden="true" /> Download the source
+                <Download size={12} aria-hidden="true" /> Download the source
               </a>
             </div>
           </div>

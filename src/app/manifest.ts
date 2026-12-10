@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { BASE_PATH } from "@/lib/site";
 
+export const dynamic = "force-static";
+
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "EDUVANCE · Free LMS & Dashboard Template",

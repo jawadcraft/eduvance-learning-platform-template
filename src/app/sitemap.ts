@@ -5,6 +5,8 @@ import { instructors } from "@/data/instructors";
 import { categories } from "@/data/categories";
 import { blogPosts } from "@/data/blog";
 
+export const dynamic = "force-static";
+
 const base = SITE_URL;
 
 export default function sitemap(): MetadataRoute.Sitemap {

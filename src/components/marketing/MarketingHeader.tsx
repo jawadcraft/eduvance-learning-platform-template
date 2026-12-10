@@ -7,7 +7,7 @@ import {
   ArrowRight,
   ChevronDown,
   Clock,
-  Github,
+  Download,
   GraduationCap,
   Heart,
   Menu,
@@ -110,7 +110,7 @@ export function MarketingHeader() {
             Sign in
           </Link>
           <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="btn btn-secondary btn-sm mkt-download">
-            <Github aria-hidden="true" /> Download
+            <Download aria-hidden="true" /> Download
           </a>
           <Link href="/register" className="btn btn-primary btn-sm">
             Start learning
@@ -170,7 +170,7 @@ export function MarketingHeader() {
                   Admin console preview
                 </Link>
                 <a className="mega-link" href={GITHUB_URL} target="_blank" rel="noreferrer">
-                  Download the source <Github aria-hidden="true" />
+                  Download the source <Download aria-hidden="true" />
                 </a>
               </div>
               <div className="mega-feature">
