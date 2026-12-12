@@ -125,9 +125,9 @@ Typical work includes custom dashboards, admin panels, LMS and education platfor
 - Projects: https://www.jawadiftikhar.com/projects
 - Email: hello@jawadiftikhar.com
 
-## Photo credits
+## Asset licenses
 
-Course covers, journal covers, and editorial images use openly licensed photographs. Full credits, creators, and licenses are in [`public/images/ATTRIBUTION.md`](public/images/ATTRIBUTION.md).
+Course covers, journal covers, and editorial imagery are original assets created for EDUVANCE by Jawad Iftikhar. Fonts (Inter, Plus Jakarta Sans) are SIL OFL 1.1, icons are Lucide (ISC), and full details are in [`ASSET-LICENSES.md`](ASSET-LICENSES.md).
 
 ## License
 

@@ -129,7 +129,7 @@ export default function AboutPage() {
             />
             <div className="about-photo-caption">
               <span>On campus, online, and in between.</span>
-              <span>Photo credits in the attribution file</span>
+              <span>Original imagery · EDUVANCE</span>
             </div>
           </div>
 

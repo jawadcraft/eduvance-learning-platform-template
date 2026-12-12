@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Download } from "lucide-react";
-import { AUTHOR, GITHUB_URL, asset } from "@/lib/site";
+import { AUTHOR, GITHUB_URL } from "@/lib/site";
 
 const groups = [
   {
@@ -97,7 +97,7 @@ export function MarketingFooter() {
             <Link href="/about#accessibility">Accessibility</Link>
             <Link href="/about#privacy">Privacy</Link>
             <Link href="/about#terms">Terms</Link>
-            <a href={asset("/images/ATTRIBUTION.md")}>Photo credits</a>
+            <a href={`${GITHUB_URL}/blob/main/ASSET-LICENSES.md`} target="_blank" rel="noreferrer">Asset licenses</a>
             <a href="#top">Back to top ↑</a>
           </div>
         </div>

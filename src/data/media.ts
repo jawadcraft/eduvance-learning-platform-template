@@ -2,7 +2,7 @@ import { asset } from "@/lib/site";
 
 /**
  * Media layer · openly licensed photography stored in /public/images.
- * Full credits live in public/images/ATTRIBUTION.md.
+ * Full asset notes live in ASSET-LICENSES.md.
  */
 export const courseImages: Record<string, string> = {
   "crs-1": asset("/images/design-systems.jpg"),

@@ -401,7 +401,7 @@ export default function LandingPage() {
               sizes="(max-width: 900px) 100vw, 560px"
             />
             <span className="library-caption">
-              The reading room · Graz University Library · credits in the photo attribution file
+              The reading room · original imagery for EDUVANCE
             </span>
           </div>
           <div className="library-copy">
