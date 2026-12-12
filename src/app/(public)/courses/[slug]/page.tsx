@@ -15,7 +15,7 @@ import { courseBySlug, courses } from "@/data/courses";
 import { categories } from "@/data/categories";
 import { instructorById } from "@/data/instructors";
 import { reviewsByCourse } from "@/data/reviews";
-import { formatDate, formatNumber } from "@/lib/utils";
+import { formatCurrency, formatDate, formatNumber } from "@/lib/utils";
 import { CourseCover } from "@/components/courses/CourseCover";
 import { CourseCard } from "@/components/courses/CourseCard";
 import { Avatar } from "@/components/ui/Avatar";
@@ -108,8 +108,8 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
             <CourseCover course={course} />
             <div className="course-buy-body">
               <div className="buy-price">
-                <strong>{course.price === 0 ? "Free" : `$${course.price}`}</strong>
-                {course.originalPrice ? <s>${course.originalPrice}</s> : null}
+                <strong>{course.price === 0 ? "Free" : formatCurrency(course.price)}</strong>
+                {course.originalPrice ? <s>{formatCurrency(course.originalPrice)}</s> : null}
                 <span className={`badge ${course.price === 0 ? "badge-success" : "badge-warning"}`}>
                   {course.price === 0 ? "Open access" : "Enrolling now"}
                 </span>
