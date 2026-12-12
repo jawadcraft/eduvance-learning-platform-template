@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { courses } from "@/data/courses";
+import { formatCurrency } from "@/lib/utils";
 import { instructorById } from "@/data/instructors";
 import { CourseCard } from "@/components/courses/CourseCard";
 import { EmptyState } from "@/components/ui/Feedback";
@@ -21,8 +22,8 @@ const levels = ["Beginner", "Intermediate", "Advanced"];
 const priceOptions = [
   { value: "all", label: "Any price" },
   { value: "free", label: "Free" },
-  { value: "under100", label: "Under Rs 100" },
-  { value: "over100", label: "Rs 100 and up" },
+  { value: "under100", label: `Under ${formatCurrency(100)}` },
+  { value: "over100", label: `${formatCurrency(100)} and up` },
 ];
 const ratingOptions = [
   { value: "all", label: "Any rating" },

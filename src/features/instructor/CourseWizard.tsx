@@ -22,7 +22,7 @@ import { categories } from "@/data/categories";
 import { courses } from "@/data/courses";
 import { useToastStore } from "@/store/useToastStore";
 import { CourseCover } from "@/components/courses/CourseCover";
-import { formatCurrency } from "@/lib/utils";
+import { formatCurrency, PKR_PER_USD } from "@/lib/utils";
 
 interface WizardLesson {
   id: string;
@@ -563,7 +563,7 @@ export function CourseWizard() {
             <div className="field-row">
               <div className="field">
                 <label className="label" htmlFor="wz-price">Price (PKR)</label>
-                <input id="wz-price" className="input" type="number" min={0} value={state.price} disabled={state.free} onChange={(event) => set("price", event.target.value)} />
+                <input id="wz-price" className="input" type="number" min={0} value={Math.round(Number(state.price || 0) * PKR_PER_USD)} disabled={state.free} onChange={(event) => set("price", String(Number(event.target.value) / PKR_PER_USD))} />
               </div>
               <div className="field">
                 <span className="label">Access</span>

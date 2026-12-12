@@ -352,6 +352,7 @@ export default function AdminPaymentsPage() {
                 height={190}
                 innerRadius={54}
                 outerRadius={74}
+                valueKind="currency"
               />
               <div className="legend-list">
                 {methodData.map((entry, index) => (

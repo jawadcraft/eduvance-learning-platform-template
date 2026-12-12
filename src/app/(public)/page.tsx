@@ -595,7 +595,7 @@ export default function LandingPage() {
             <div className="plan-cell">
               <span className="plan-name">Learner</span>
               <span className="plan-price">
-                Rs 0 <span>forever</span>
+                {formatCurrency(0)} <span>forever</span>
               </span>
               <ul className="plan-features">
                 <li>
@@ -615,7 +615,7 @@ export default function LandingPage() {
             <div className="plan-cell is-featured">
               <span className="plan-name">Plus · for individuals</span>
               <span className="plan-price">
-                Rs 24 <span>/ month</span>
+                {formatCurrency(24)} <span>/ month</span>
               </span>
               <ul className="plan-features">
                 <li>

@@ -19,6 +19,7 @@ import { useToastStore } from "@/store/useToastStore";
 import { Avatar } from "@/components/ui/Avatar";
 import { Modal } from "@/components/ui/Overlays";
 import { Stars } from "@/components/ui/Stars";
+import { formatCurrency } from "@/lib/utils";
 
 const me = instructorById("ins-1");
 
@@ -92,7 +93,7 @@ export default function InstructorProfilePage() {
         </div>
         <div className="profile-metric">
           <span>Lifetime earnings</span>
-          <strong>Rs 48,210</strong>
+          <strong>{formatCurrency(48210)}</strong>
           <em>80% share</em>
         </div>
       </div>

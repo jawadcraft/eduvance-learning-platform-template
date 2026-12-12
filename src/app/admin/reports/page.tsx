@@ -194,6 +194,7 @@ export default function AdminReportsPage() {
                 { key: "refunds", label: "Refunds", colorIndex: 4 },
               ]}
               height={240}
+              valueKind="currency"
             />
           </div>
           <div className="chart-legend">

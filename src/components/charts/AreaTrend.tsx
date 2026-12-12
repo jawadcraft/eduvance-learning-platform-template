@@ -2,6 +2,7 @@
 
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { useChartColors } from "@/components/charts/useChartColors";
+import { formatCurrency, toRupees } from "@/lib/utils";
 
 interface Series {
   key: string;
@@ -21,11 +22,13 @@ function AreaTooltip({
   payload,
   label,
   series,
+  valueKind = "number",
 }: {
   active?: boolean;
   payload?: TooltipPayload[];
   label?: string;
   series: Series[];
+  valueKind?: "number" | "currency";
 }) {
   if (!active || !payload?.length) return null;
   return (
@@ -39,7 +42,7 @@ function AreaTooltip({
               <i className="tt-dot" style={{ background: item.color }} />
               {meta?.label ?? item.name}
             </span>
-            <strong>{item.value}</strong>
+            <strong>{valueKind === "currency" ? formatCurrency(Number(item.value)) : item.value}</strong>
           </div>
         );
       })}
@@ -53,12 +56,14 @@ export function AreaTrend({
   series,
   height = 240,
   showGrid = true,
+  valueKind = "number",
 }: {
   data: Array<Record<string, string | number>>;
   xKey: string;
   series: Series[];
   height?: number;
   showGrid?: boolean;
+  valueKind?: "number" | "currency";
 }) {
   const colors = useChartColors();
   return (
@@ -81,8 +86,19 @@ export function AreaTrend({
             tickLine={false}
             dy={6}
           />
-          <YAxis tick={{ fontSize: 10, fill: colors.axis }} axisLine={false} tickLine={false} width={44} />
-          <Tooltip content={<AreaTooltip series={series} />} cursor={{ stroke: colors.grid }} />
+          <YAxis
+            tick={{ fontSize: 10, fill: colors.axis }}
+            axisLine={false}
+            tickLine={false}
+            width={valueKind === "currency" ? 72 : 44}
+            tickFormatter={
+              valueKind === "currency"
+                ? (value) =>
+                    `Rs ${new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 }).format(toRupees(Number(value)))}`
+                : undefined
+            }
+          />
+          <Tooltip content={<AreaTooltip series={series} valueKind={valueKind} />} cursor={{ stroke: colors.grid }} />
           {series.map((item, index) => {
             const color = colors.series[(item.colorIndex ?? index) % colors.series.length];
             return (

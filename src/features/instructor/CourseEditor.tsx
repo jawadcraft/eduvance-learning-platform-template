@@ -23,7 +23,7 @@ import { Tabs } from "@/components/ui/Tabs";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { CourseCover } from "@/components/courses/CourseCover";
 import { Modal } from "@/components/ui/Overlays";
-import { formatCurrency } from "@/lib/utils";
+import { formatCurrency, PKR_PER_USD } from "@/lib/utils";
 
 type DragState =
   | { type: "module"; id: string }
@@ -457,7 +457,7 @@ export function CourseEditor({ course }: { course: Course }) {
             <div className="field-row">
               <div className="field">
                 <label className="label" htmlFor="ed-price">Price (PKR)</label>
-                <input id="ed-price" className="input" type="number" value={settings.price} onChange={(event) => { setSettings({ ...settings, price: event.target.value }); markDirty(); }} />
+                <input id="ed-price" className="input" type="number" value={Math.round(Number(settings.price || 0) * PKR_PER_USD)} onChange={(event) => { setSettings({ ...settings, price: String(Number(event.target.value) / PKR_PER_USD) }); markDirty(); }} />
                 <p className="hint">Current list price: {formatCurrency(Number(settings.price) || 0)}</p>
               </div>
               <div className="field">

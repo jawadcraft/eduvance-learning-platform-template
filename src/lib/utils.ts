@@ -13,12 +13,16 @@ export function compactNumber(value: number): string {
   }).format(value);
 }
 
-/** Pakistani rupee. Sample data amounts are displayed as-is. */
+/** The sample data is denominated in USD; the interface is presented in PKR. */
+export const PKR_PER_USD = 280;
+
+/** Convert a USD figure to rupees, rounded to the nearest Rs 100. */
+export function toRupees(value: number): number {
+  return Math.round((value * PKR_PER_USD) / 100) * 100;
+}
+
 export function formatCurrency(value: number): string {
-  const formatted = new Intl.NumberFormat("en-US", {
-    maximumFractionDigits: value % 1 === 0 ? 0 : 2,
-  }).format(value);
-  return `Rs ${formatted}`;
+  return `Rs ${new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(toRupees(value))}`;
 }
 
 export function formatDate(iso: string): string {

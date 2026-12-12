@@ -2,6 +2,7 @@
 
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { useChartColors } from "@/components/charts/useChartColors";
+import { formatCurrency, toRupees } from "@/lib/utils";
 
 interface Series {
   key: string;
@@ -21,11 +22,13 @@ function BarTooltip({
   payload,
   label,
   series,
+  valueKind = "number",
 }: {
   active?: boolean;
   payload?: TooltipPayload[];
   label?: string;
   series: Series[];
+  valueKind?: "number" | "currency";
 }) {
   if (!active || !payload?.length) return null;
   return (
@@ -39,7 +42,7 @@ function BarTooltip({
               <i className="tt-dot" style={{ background: item.color }} />
               {meta?.label ?? item.name}
             </span>
-            <strong>{item.value}</strong>
+            <strong>{valueKind === "currency" ? formatCurrency(Number(item.value)) : item.value}</strong>
           </div>
         );
       })}
@@ -54,6 +57,7 @@ export function BarTrend({
   height = 240,
   stacked = false,
   vertical = false,
+  valueKind = "number",
 }: {
   data: Array<Record<string, string | number>>;
   xKey: string;
@@ -61,6 +65,7 @@ export function BarTrend({
   height?: number;
   stacked?: boolean;
   vertical?: boolean;
+  valueKind?: "number" | "currency";
 }) {
   const colors = useChartColors();
   return (
@@ -88,10 +93,21 @@ export function BarTrend({
           ) : (
             <>
               <XAxis dataKey={xKey} tick={{ fontSize: 10, fill: colors.axis }} axisLine={false} tickLine={false} dy={6} />
-              <YAxis tick={{ fontSize: 10, fill: colors.axis }} axisLine={false} tickLine={false} width={44} />
+              <YAxis
+                tick={{ fontSize: 10, fill: colors.axis }}
+                axisLine={false}
+                tickLine={false}
+                width={valueKind === "currency" ? 72 : 44}
+                tickFormatter={
+                  valueKind === "currency"
+                    ? (value) =>
+                        `Rs ${new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 }).format(toRupees(Number(value)))}`
+                    : undefined
+                }
+              />
             </>
           )}
-          <Tooltip content={<BarTooltip series={series} />} cursor={{ fill: colors.grid, opacity: 0.4 }} />
+          <Tooltip content={<BarTooltip series={series} valueKind={valueKind} />} cursor={{ fill: colors.grid, opacity: 0.4 }} />
           {series.map((item, index) => (
             <Bar
               key={item.key}

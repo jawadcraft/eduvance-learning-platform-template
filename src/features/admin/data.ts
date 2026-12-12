@@ -11,6 +11,7 @@ import { instructors } from "@/data/instructors";
 import { courses } from "@/data/courses";
 import { reviews } from "@/data/reviews";
 import { blogPosts } from "@/data/blog";
+import { formatCurrency } from "@/lib/utils";
 
 /* ---------------------------------------------------------
    Staff directory
@@ -402,7 +403,7 @@ export const initialSupportTickets: SupportTicket[] = [
         id: "m1",
         author: "Bilal Ahmed",
         role: "Requester",
-        body: "I was charged twice for Financial Modeling for Founders on Dec 8. Card ending 4412. One charge is Rs 109 and the second one is also Rs 109. I only bought it once.",
+        body: `I was charged twice for Financial Modeling for Founders on Dec 8. Card ending 4412. One charge is ${formatCurrency(109)} and the second one is also ${formatCurrency(109)}. I only bought it once.`,
         time: "Dec 9 · 09:14",
       },
       {
@@ -1088,7 +1089,7 @@ export const platformEvents: PlatformEvent[] = [
   {
     id: "evt-1",
     title: "Zara Siddiqui submitted “Accessible Interfaces in Practice” for review",
-    detail: "Design · 26 lessons · Rs 79",
+    detail: `Design · 26 lessons · ${formatCurrency(79)}`,
     time: "12 min ago",
     tone: "warning",
     href: "/admin/courses",
@@ -1096,7 +1097,7 @@ export const platformEvents: PlatformEvent[] = [
   {
     id: "evt-2",
     title: "Institution invoice EDU-2026-1031 settled",
-    detail: "Iqra Bibi · Rs 1,490",
+    detail: `Iqra Bibi · ${formatCurrency(1490)}`,
     time: "48 min ago",
     tone: "success",
     href: "/admin/payments",
@@ -1104,7 +1105,7 @@ export const platformEvents: PlatformEvent[] = [
   {
     id: "evt-3",
     title: "Refund issued on txn-1039",
-    detail: "Bilal Ahmed · Rs 109",
+    detail: `Bilal Ahmed · ${formatCurrency(109)}`,
     time: "2 hours ago",
     tone: "danger",
     href: "/admin/payments",

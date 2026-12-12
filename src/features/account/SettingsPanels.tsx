@@ -22,6 +22,7 @@ import { Modal } from "@/components/ui/Overlays";
 import { Avatar } from "@/components/ui/Avatar";
 import { FormError, PasswordField } from "@/features/auth/fields";
 import Link from "next/link";
+import { formatCurrency } from "@/lib/utils";
 
 const profiles: Record<Role, { name: string; email: string; initials: string; accent: string; headline: string; roleLabel: string }> = {
   student: {
@@ -51,7 +52,7 @@ const profiles: Record<Role, { name: string; email: string; initials: string; ac
 };
 
 const planCopy: Record<Role, { label: string; detail: string; href: string; cta: string }> = {
-  student: { label: "EDUVANCE Plus", detail: "Renews Jan 4, 2027 · Rs 24 / month", href: "/pricing", cta: "Manage plan" },
+  student: { label: "EDUVANCE Plus", detail: `Renews Jan 4, 2027 · ${formatCurrency(24)} / month`, href: "/pricing", cta: "Manage plan" },
   instructor: { label: "Creator account", detail: "80% revenue share · next payout Dec 15", href: "/instructor/earnings", cta: "Open earnings" },
   admin: { label: "Institution admin", detail: "EDU Northline · 240 licensed seats", href: "/admin/settings", cta: "Platform settings" },
 };

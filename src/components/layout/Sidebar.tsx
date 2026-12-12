@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import type { Role } from "@/types";
 import { allWorkspaces, type WorkspaceConfig } from "@/lib/navigation";
-import { cn } from "@/lib/utils";
+import { cn, formatCurrency } from "@/lib/utils";
 import { Avatar } from "@/components/ui/Avatar";
 import { useDismiss } from "@/hooks/useDismiss";
 
@@ -196,7 +196,7 @@ export function SidebarInner({
           {config.role === "instructor" ? (
             <>
               <strong>Next payout · Dec 15</strong>
-              <p>Rs 4,280 estimated from 312 enrollments.</p>
+              <p>{formatCurrency(4280)} estimated from 312 enrollments.</p>
               <Link href="/instructor/earnings" className="btn btn-secondary btn-sm" onClick={onNavigate}>
                 View earnings
               </Link>

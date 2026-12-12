@@ -2,6 +2,7 @@
 
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 import { useChartColors } from "@/components/charts/useChartColors";
+import { formatCurrency } from "@/lib/utils";
 
 export interface DonutDatum {
   name: string;
@@ -16,7 +17,15 @@ interface TooltipPayload {
   color?: string;
 }
 
-function DonutTooltip({ active, payload }: { active?: boolean; payload?: TooltipPayload[] }) {
+function DonutTooltip({
+  active,
+  payload,
+  valueKind = "number",
+}: {
+  active?: boolean;
+  payload?: TooltipPayload[];
+  valueKind?: "number" | "currency";
+}) {
   if (!active || !payload?.length) return null;
   const item = payload[0];
   return (
@@ -26,7 +35,7 @@ function DonutTooltip({ active, payload }: { active?: boolean; payload?: Tooltip
           <i className="tt-dot" style={{ background: item.color }} />
           {item.name}
         </span>
-        <strong>{item.value}</strong>
+        <strong>{valueKind === "currency" ? formatCurrency(Number(item.value)) : item.value}</strong>
       </div>
     </div>
   );
@@ -39,6 +48,7 @@ export function DonutBreakdown({
   centerLabel,
   innerRadius = 52,
   outerRadius = 72,
+  valueKind = "number",
 }: {
   data: DonutDatum[];
   height?: number;
@@ -46,13 +56,14 @@ export function DonutBreakdown({
   centerLabel?: string;
   innerRadius?: number;
   outerRadius?: number;
+  valueKind?: "number" | "currency";
 }) {
   const colors = useChartColors();
   return (
     <div style={{ position: "relative", width: "100%", height }}>
       <ResponsiveContainer width="100%" height="100%">
         <PieChart>
-          <Tooltip content={<DonutTooltip />} />
+          <Tooltip content={<DonutTooltip valueKind={valueKind} />} />
           <Pie
             data={data}
             dataKey="value"

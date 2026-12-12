@@ -220,6 +220,7 @@ export default function AdminDashboardPage() {
                   xKey="month"
                   series={[{ key: "revenue", label: "Revenue" }]}
                   height={210}
+                  valueKind="currency"
                 />
               </div>
             </div>

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { CreditCard, Download, Landmark, Wallet } from "lucide-react";
 import { earningsSummary, instructorMonthly, payoutHistory, studioCourses } from "@/data/instructor-studio";
-import { downloadCsv, formatCurrency, formatDate } from "@/lib/utils";
+import { downloadCsv, formatCurrency, formatDate, PKR_PER_USD } from "@/lib/utils";
 import { useToastStore } from "@/store/useToastStore";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { AreaTrend } from "@/components/charts/AreaTrend";
@@ -15,12 +15,13 @@ export default function InstructorEarningsPage() {
   const push = useToastStore((state) => state.push);
   const [payouts, setPayouts] = useState(payoutHistory);
   const [payoutOpen, setPayoutOpen] = useState(false);
-  const [amount, setAmount] = useState(String(earningsSummary.available));
+  const [amount, setAmount] = useState(String(Math.round(earningsSummary.available * PKR_PER_USD)));
   const [method, setMethod] = useState("Bank transfer · SEB");
 
   const requestPayout = () => {
-    const value = Number(amount);
-    if (!value || value > earningsSummary.available) {
+    const requestedPkr = Number(amount);
+    const value = Math.round((requestedPkr / PKR_PER_USD) * 100) / 100;
+    if (!requestedPkr || value > earningsSummary.available) {
       push({ tone: "warning", title: "Check the amount", description: `You can request up to ${formatCurrency(earningsSummary.available)}.` });
       return;
     }
@@ -94,7 +95,7 @@ export default function InstructorEarningsPage() {
             </div>
             <div className="chart-total">{formatCurrency(instructorMonthly.reduce((total, month) => total + month.revenue, 0))}</div>
           </div>
-          <AreaTrend data={instructorMonthly} xKey="month" series={[{ key: "revenue", label: "Earnings" }]} height={230} />
+          <AreaTrend data={instructorMonthly} xKey="month" series={[{ key: "revenue", label: "Earnings" }]} height={230} valueKind="currency" />
         </div>
         <div className="chart-card">
           <div className="chart-head">
@@ -108,6 +109,7 @@ export default function InstructorEarningsPage() {
             centerValue={formatCurrency(studioCourses.reduce((total, course) => total + course.revenue, 0))}
             centerLabel="Lifetime"
             height={230}
+            valueKind="currency"
           />
         </div>
       </div>
@@ -198,7 +200,7 @@ export default function InstructorEarningsPage() {
               Cancel
             </button>
             <button type="button" className="btn btn-primary" onClick={requestPayout}>
-              Request {formatCurrency(Number(amount) || 0)}
+              Request {formatCurrency((Number(amount) || 0) / PKR_PER_USD)}
             </button>
           </>
         }
@@ -206,7 +208,7 @@ export default function InstructorEarningsPage() {
         <div className="stack">
           <div className="field">
             <label className="label" htmlFor="payout-amount">Amount (PKR)</label>
-            <input id="payout-amount" className="input" type="number" value={amount} onChange={(event) => setAmount(event.target.value)} max={earningsSummary.available} />
+            <input id="payout-amount" className="input" type="number" value={amount} onChange={(event) => setAmount(event.target.value)} max={Math.round(earningsSummary.available * PKR_PER_USD)} />
             <p className="hint">Available: {formatCurrency(earningsSummary.available)} · Minimum {formatCurrency(100)}</p>
           </div>
           <div className="field">

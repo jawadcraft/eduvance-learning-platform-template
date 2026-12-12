@@ -71,7 +71,7 @@ export default function InstructorAnalyticsPage() {
             </div>
             <div className="chart-total">{formatCurrency(revenue)}</div>
           </div>
-          <AreaTrend data={monthly} xKey="month" series={[{ key: "revenue", label: "Revenue" }]} height={240} />
+          <AreaTrend data={monthly} xKey="month" series={[{ key: "revenue", label: "Revenue" }]} height={240} valueKind="currency" />
         </div>
         <div className="chart-card">
           <div className="chart-head">

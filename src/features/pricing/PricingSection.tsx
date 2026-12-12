@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, Minus } from "lucide-react";
 import { Accordion } from "@/components/ui/Accordion";
+import { formatCurrency } from "@/lib/utils";
 
 const plans = [
   {
@@ -134,7 +135,7 @@ export function PricingSection() {
                   "Rs 0"
                 ) : (
                   <>
-                    Rs {annual ? plan.annual : plan.price}
+                    {formatCurrency(annual ? plan.annual : plan.price)}
                     <span> / month{annual && plan.price > 0 ? ", billed annually" : ""}</span>
                   </>
                 )}

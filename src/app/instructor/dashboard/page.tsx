@@ -78,6 +78,7 @@ export default function InstructorDashboard() {
               xKey="month"
               series={[{ key: "revenue", label: "Revenue (PKR)" }]}
               height={250}
+              valueKind="currency"
             />
             <div className="chart-legend">
               <span>

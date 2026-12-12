@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { formatCurrency } from "@/lib/utils";
 
 export type CountFormat = "number" | "currency" | "decimal1" | "percent";
 
 function formatDisplay(value: number, kind: CountFormat): string {
   switch (kind) {
     case "currency":
-      return `Rs ${new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(value)}`;
+      return formatCurrency(value);
     case "decimal1":
       return value.toFixed(1);
     case "percent":
