@@ -131,10 +131,10 @@ export function PricingSection() {
                 {plan.price === null ? (
                   "Custom"
                 ) : plan.price === 0 ? (
-                  "$0"
+                  "Rs 0"
                 ) : (
                   <>
-                    ${annual ? plan.annual : plan.price}
+                    Rs {annual ? plan.annual : plan.price}
                     <span> / month{annual && plan.price > 0 ? ", billed annually" : ""}</span>
                   </>
                 )}

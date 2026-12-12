@@ -44,7 +44,7 @@ export default function StudentProfilePage() {
     headline: "Product designer · learning in public",
     bio: "Product designer working on tools for people who make things. Currently learning in public: design systems, data storytelling, and the occasional eigenvalue.",
     location: "Lahore, Pakistan",
-    website: "amelia.design",
+    website: "ayesha.design",
     interests: ["Design systems", "Data visualization", "Learning science"],
   });
   const [editOpen, setEditOpen] = useState(false);

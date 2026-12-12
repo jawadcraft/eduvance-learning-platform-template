@@ -456,7 +456,7 @@ export function CourseEditor({ course }: { course: Course }) {
           <div className="stack" style={{ maxWidth: 760 }}>
             <div className="field-row">
               <div className="field">
-                <label className="label" htmlFor="ed-price">Price (USD)</label>
+                <label className="label" htmlFor="ed-price">Price (PKR)</label>
                 <input id="ed-price" className="input" type="number" value={settings.price} onChange={(event) => { setSettings({ ...settings, price: event.target.value }); markDirty(); }} />
                 <p className="hint">Current list price: {formatCurrency(Number(settings.price) || 0)}</p>
               </div>

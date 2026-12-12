@@ -34,7 +34,7 @@ const profiles: Record<Role, { name: string; email: string; initials: string; ac
   },
   instructor: {
     name: "Zara Siddiqui",
-    email: "zara.siddiqui@eduvance.example",
+    email: "zara.siddiqui@eduvance.pk",
     initials: "ZS",
     accent: "#235C46",
     headline: "Design systems lead · instructor",
@@ -42,7 +42,7 @@ const profiles: Record<Role, { name: string; email: string; initials: string; ac
   },
   admin: {
     name: "Usman Chaudhry",
-    email: "usman.chaudhry@eduvance.example",
+    email: "usman.chaudhry@eduvance.pk",
     initials: "UC",
     accent: "#8F6418",
     headline: "Platform administrator",
@@ -51,7 +51,7 @@ const profiles: Record<Role, { name: string; email: string; initials: string; ac
 };
 
 const planCopy: Record<Role, { label: string; detail: string; href: string; cta: string }> = {
-  student: { label: "EDUVANCE Plus", detail: "Renews Jan 4, 2027 · $24 / month", href: "/pricing", cta: "Manage plan" },
+  student: { label: "EDUVANCE Plus", detail: "Renews Jan 4, 2027 · Rs 24 / month", href: "/pricing", cta: "Manage plan" },
   instructor: { label: "Creator account", detail: "80% revenue share · next payout Dec 15", href: "/instructor/earnings", cta: "Open earnings" },
   admin: { label: "Institution admin", detail: "EDU Northline · 240 licensed seats", href: "/admin/settings", cta: "Platform settings" },
 };

@@ -76,7 +76,7 @@ export default function InstructorDashboard() {
             <AreaTrend
               data={instructorMonthly}
               xKey="month"
-              series={[{ key: "revenue", label: "Revenue (USD)" }]}
+              series={[{ key: "revenue", label: "Revenue (PKR)" }]}
               height={250}
             />
             <div className="chart-legend">

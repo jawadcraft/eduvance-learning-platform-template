@@ -13,12 +13,12 @@ export function compactNumber(value: number): string {
   }).format(value);
 }
 
+/** Pakistani rupee. Sample data amounts are displayed as-is. */
 export function formatCurrency(value: number): string {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
+  const formatted = new Intl.NumberFormat("en-US", {
     maximumFractionDigits: value % 1 === 0 ? 0 : 2,
   }).format(value);
+  return `Rs ${formatted}`;
 }
 
 export function formatDate(iso: string): string {

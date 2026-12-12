@@ -65,7 +65,7 @@ const directory: DirectoryUser[] = [
   ...instructors.map((instructor, index) => ({
     id: instructor.id,
     name: instructor.name,
-    email: `${instructor.slug.split("-").join(".")}@eduvance.com`,
+    email: `${instructor.slug.split("-").join(".")}@eduvance.pk`,
     role: "instructor" as const,
     plan: "Creator",
     status: "active" as const,

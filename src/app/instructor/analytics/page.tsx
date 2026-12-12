@@ -67,7 +67,7 @@ export default function InstructorAnalyticsPage() {
           <div className="chart-head">
             <div>
               <h2 className="chart-title">Revenue</h2>
-              <p className="chart-sub">Instructor share · USD</p>
+              <p className="chart-sub">Instructor share · PKR</p>
             </div>
             <div className="chart-total">{formatCurrency(revenue)}</div>
           </div>

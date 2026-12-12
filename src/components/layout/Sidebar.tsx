@@ -196,7 +196,7 @@ export function SidebarInner({
           {config.role === "instructor" ? (
             <>
               <strong>Next payout · Dec 15</strong>
-              <p>$4,280 estimated from 312 enrollments.</p>
+              <p>Rs 4,280 estimated from 312 enrollments.</p>
               <Link href="/instructor/earnings" className="btn btn-secondary btn-sm" onClick={onNavigate}>
                 View earnings
               </Link>

@@ -562,7 +562,7 @@ export function CourseWizard() {
           <div className="stack">
             <div className="field-row">
               <div className="field">
-                <label className="label" htmlFor="wz-price">Price (USD)</label>
+                <label className="label" htmlFor="wz-price">Price (PKR)</label>
                 <input id="wz-price" className="input" type="number" min={0} value={state.price} disabled={state.free} onChange={(event) => set("price", event.target.value)} />
               </div>
               <div className="field">

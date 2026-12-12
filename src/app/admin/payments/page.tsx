@@ -146,7 +146,7 @@ export default function AdminPaymentsPage() {
     <>
       <PageHeader
         title="Payments"
-        description="Recent transactions, settlement health, and refunds. Amounts are shown in USD."
+        description="Recent transactions, settlement health, and refunds. Amounts are shown in PKR."
         actions={
           <button type="button" className="btn btn-secondary" onClick={exportCsv} disabled={!filtered.length}>
             <Download aria-hidden="true" /> Export CSV

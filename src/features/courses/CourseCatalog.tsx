@@ -21,8 +21,8 @@ const levels = ["Beginner", "Intermediate", "Advanced"];
 const priceOptions = [
   { value: "all", label: "Any price" },
   { value: "free", label: "Free" },
-  { value: "under100", label: "Under $100" },
-  { value: "over100", label: "$100 and up" },
+  { value: "under100", label: "Under Rs 100" },
+  { value: "over100", label: "Rs 100 and up" },
 ];
 const ratingOptions = [
   { value: "all", label: "Any rating" },

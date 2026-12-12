@@ -101,7 +101,7 @@ export const useAppStore = create<AppState>()(
       submissions: [
         {
           assignmentId: "asg-2",
-          fileName: "chart-rebuild-amelia.pdf",
+          fileName: "chart-rebuild-ayesha.pdf",
           submittedAt: "2026-12-08",
           note: "Rebuilt the misleading revenue chart from the article. Annotation on the 2024 methodology change.",
         },

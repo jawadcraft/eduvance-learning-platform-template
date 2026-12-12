@@ -595,7 +595,7 @@ export default function LandingPage() {
             <div className="plan-cell">
               <span className="plan-name">Learner</span>
               <span className="plan-price">
-                $0 <span>forever</span>
+                Rs 0 <span>forever</span>
               </span>
               <ul className="plan-features">
                 <li>
@@ -615,7 +615,7 @@ export default function LandingPage() {
             <div className="plan-cell is-featured">
               <span className="plan-name">Plus · for individuals</span>
               <span className="plan-price">
-                $24 <span>/ month</span>
+                Rs 24 <span>/ month</span>
               </span>
               <ul className="plan-features">
                 <li>
@@ -731,7 +731,7 @@ export default function LandingPage() {
                 downloadUrl: GITHUB_URL,
                 softwareVersion: "1.0.0",
                 license: "https://opensource.org/license/mit",
-                offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+                offers: { "@type": "Offer", price: "0", priceCurrency: "PKR" },
                 author: {
                   "@type": "Person",
                   name: AUTHOR.name,

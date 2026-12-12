@@ -113,7 +113,7 @@ export function CalendarView() {
       "VERSION:2.0",
       "PRODID:-//EDUVANCE//Calendar//EN",
       "BEGIN:VEVENT",
-      `UID:${event.id}@eduvance.example`,
+      `UID:${event.id}@eduvance.pk`,
       `DTSTAMP:${stamp}T090000`,
       `DTSTART:${stamp}T090000`,
       `SUMMARY:${event.title}`,

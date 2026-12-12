@@ -9,10 +9,14 @@ export const metadata: Metadata = {
 };
 
 const channels = [
-  { icon: Mail, label: "General", value: "hello@eduvance.example", href: "mailto:hello@eduvance.example" },
-  { icon: Mail, label: "Support", value: "support@eduvance.example", href: "mailto:support@eduvance.example" },
-  { icon: Phone, label: "Institutions", value: "+92 42 000 0000", href: "tel:+924200000000" },
-  { icon: MapPin, label: "Where we are", value: "Remote-first · Lahore, PK" },
+  { icon: Mail, label: "General", value: "hello@eduvance.pk", href: "mailto:hello@eduvance.pk" },
+  { icon: Mail, label: "Support", value: "support@eduvance.pk", href: "mailto:support@eduvance.pk" },
+  { icon: Phone, label: "Institutions", value: "+92 42 111 338 826", href: "tel:+9242111338826" },
+  {
+    icon: MapPin,
+    label: "Head office",
+    value: "Office 402, Arfa Software Technology Park, Ferozepur Road, Lahore 54600, Punjab, Pakistan",
+  },
   { icon: Clock, label: "Hours", value: "Mon–Fri, 09:00–18:00 PKT" },
 ];
 

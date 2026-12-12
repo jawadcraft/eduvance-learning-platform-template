@@ -210,7 +210,7 @@ export default function AdminDashboardPage() {
               <div className="chart-head">
                 <div>
                   <h2 className="chart-title">Revenue</h2>
-                  <p className="chart-sub">Last six months · USD</p>
+                  <p className="chart-sub">Last six months · PKR</p>
                 </div>
                 <span className="chart-total">{formatCurrency(revenueTotal)}</span>
               </div>

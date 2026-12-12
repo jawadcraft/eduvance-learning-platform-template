@@ -32,7 +32,7 @@ export const adminTeam: StaffMember[] = [
   {
     id: "adm-1",
     name: "Mehwish Baig",
-    email: "mehwish.baig@eduvance.com",
+    email: "mehwish.baig@eduvance.pk",
     title: "Head of platform",
     team: "Platform",
     status: "active",
@@ -44,7 +44,7 @@ export const adminTeam: StaffMember[] = [
   {
     id: "adm-2",
     name: "Faisal Nadeem",
-    email: "faisal.nadeem@eduvance.com",
+    email: "faisal.nadeem@eduvance.pk",
     title: "Support lead",
     team: "Support",
     status: "active",
@@ -56,7 +56,7 @@ export const adminTeam: StaffMember[] = [
   {
     id: "adm-3",
     name: "Rabia Shah",
-    email: "rabia.shah@eduvance.com",
+    email: "rabia.shah@eduvance.pk",
     title: "Finance admin",
     team: "Finance",
     status: "active",
@@ -68,7 +68,7 @@ export const adminTeam: StaffMember[] = [
   {
     id: "adm-4",
     name: "Talha Yousaf",
-    email: "talha.yousaf@eduvance.com",
+    email: "talha.yousaf@eduvance.pk",
     title: "Content moderator",
     team: "Content",
     status: "active",
@@ -80,7 +80,7 @@ export const adminTeam: StaffMember[] = [
   {
     id: "adm-5",
     name: "Areeba Kamran",
-    email: "areeba.kamran@eduvance.com",
+    email: "areeba.kamran@eduvance.pk",
     title: "Support agent",
     team: "Support",
     status: "invited",
@@ -402,7 +402,7 @@ export const initialSupportTickets: SupportTicket[] = [
         id: "m1",
         author: "Bilal Ahmed",
         role: "Requester",
-        body: "I was charged twice for Financial Modeling for Founders on Dec 8. Card ending 4412. One charge is $109 and the second one is also $109. I only bought it once.",
+        body: "I was charged twice for Financial Modeling for Founders on Dec 8. Card ending 4412. One charge is Rs 109 and the second one is also Rs 109. I only bought it once.",
         time: "Dec 9 · 09:14",
       },
       {
@@ -460,7 +460,7 @@ export const initialSupportTickets: SupportTicket[] = [
     id: "TKT-4819",
     subject: "Instructor payout missing for November",
     requester: "Zara Siddiqui",
-    email: "maya.lindqvist@eduvance.com",
+    email: "zara.siddiqui@eduvance.pk",
     priority: "Urgent",
     status: "open",
     category: "Payouts",
@@ -1088,7 +1088,7 @@ export const platformEvents: PlatformEvent[] = [
   {
     id: "evt-1",
     title: "Zara Siddiqui submitted “Accessible Interfaces in Practice” for review",
-    detail: "Design · 26 lessons · $79",
+    detail: "Design · 26 lessons · Rs 79",
     time: "12 min ago",
     tone: "warning",
     href: "/admin/courses",
@@ -1096,7 +1096,7 @@ export const platformEvents: PlatformEvent[] = [
   {
     id: "evt-2",
     title: "Institution invoice EDU-2026-1031 settled",
-    detail: "Iqra Bibi · $1,490",
+    detail: "Iqra Bibi · Rs 1,490",
     time: "48 min ago",
     tone: "success",
     href: "/admin/payments",
@@ -1104,7 +1104,7 @@ export const platformEvents: PlatformEvent[] = [
   {
     id: "evt-3",
     title: "Refund issued on txn-1039",
-    detail: "Bilal Ahmed · $109",
+    detail: "Bilal Ahmed · Rs 109",
     time: "2 hours ago",
     tone: "danger",
     href: "/admin/payments",

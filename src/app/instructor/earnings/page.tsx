@@ -205,15 +205,15 @@ export default function InstructorEarningsPage() {
       >
         <div className="stack">
           <div className="field">
-            <label className="label" htmlFor="payout-amount">Amount (USD)</label>
+            <label className="label" htmlFor="payout-amount">Amount (PKR)</label>
             <input id="payout-amount" className="input" type="number" value={amount} onChange={(event) => setAmount(event.target.value)} max={earningsSummary.available} />
-            <p className="hint">Available: {formatCurrency(earningsSummary.available)} · Minimum $100</p>
+            <p className="hint">Available: {formatCurrency(earningsSummary.available)} · Minimum {formatCurrency(100)}</p>
           </div>
           <div className="field">
             <label className="label" htmlFor="payout-method">Payout method</label>
             <select id="payout-method" className="select" value={method} onChange={(event) => setMethod(event.target.value)}>
               <option>Bank transfer · SEB</option>
-              <option>PayPal · maya@example.com</option>
+              <option>PayPal · zara.siddiqui@eduvance.pk</option>
             </select>
           </div>
           <div className="panel" style={{ fontSize: 11, color: "var(--ink-2)", lineHeight: 1.6 }}>

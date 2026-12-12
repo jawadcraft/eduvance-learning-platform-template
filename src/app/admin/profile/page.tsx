@@ -177,7 +177,7 @@ export default function AdminProfilePage() {
             <div className="card-body" style={{ fontSize: 12, color: "var(--ink-2)", display: "flex", flexDirection: "column", gap: 10 }}>
               <div className="row-between">
                 <span>Email</span>
-                <strong style={{ color: "var(--ink)", fontWeight: 500 }}>usman.chaudhry@eduvance.example</strong>
+                <strong style={{ color: "var(--ink)", fontWeight: 500 }}>usman.chaudhry@eduvance.pk</strong>
               </div>
               <div className="row-between">
                 <span>Role</span>

@@ -123,7 +123,7 @@ export function EnrollButton({ course }: { course: Course }) {
             </div>
             <div className="row-between" style={{ paddingBottom: 6 }}>
               <span style={{ color: "var(--ink-2)" }}>Tax (demo)</span>
-              <span className="tabular">$0.00</span>
+              <span className="tabular">Rs 0.00</span>
             </div>
             <div className="row-between" style={{ borderTop: "1px solid var(--border)", paddingTop: 8, fontWeight: 600 }}>
               <span>Total</span>

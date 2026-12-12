@@ -119,10 +119,10 @@ export interface StudioSubmission {
 }
 
 export const studioSubmissions: StudioSubmission[] = [
-  { id: "ss-1", assignmentId: "sa-1", student: "Sana Yousaf", initials: "SY", accent: "#235C46", submitted: "2026-12-08", file: "token-audit-yuna.pdf", status: "submitted" },
-  { id: "ss-2", assignmentId: "sa-1", student: "Ali Hamza", initials: "AH", accent: "#6F8F6E", submitted: "2026-12-08", file: "token-audit-omar.fig", status: "submitted" },
-  { id: "ss-3", assignmentId: "sa-1", student: "Iqra Bibi", initials: "IB", accent: "#8F6418", submitted: "2026-12-07", file: "audit-ingrid.pdf", status: "graded", grade: 94, feedback: "Excellent semantic naming. Tighten the spacing rationale." },
-  { id: "ss-4", assignmentId: "sa-1", student: "Hamza Sheikh", initials: "HS", accent: "#AC3F3A", submitted: "2026-12-06", file: "token-audit-kenji.pdf", status: "submitted" },
+  { id: "ss-1", assignmentId: "sa-1", student: "Sana Yousaf", initials: "SY", accent: "#235C46", submitted: "2026-12-08", file: "token-audit-sana.pdf", status: "submitted" },
+  { id: "ss-2", assignmentId: "sa-1", student: "Ali Hamza", initials: "AH", accent: "#6F8F6E", submitted: "2026-12-08", file: "token-audit-ali.fig", status: "submitted" },
+  { id: "ss-3", assignmentId: "sa-1", student: "Iqra Bibi", initials: "IB", accent: "#8F6418", submitted: "2026-12-07", file: "audit-iqra.pdf", status: "graded", grade: 94, feedback: "Excellent semantic naming. Tighten the spacing rationale." },
+  { id: "ss-4", assignmentId: "sa-1", student: "Hamza Sheikh", initials: "HS", accent: "#AC3F3A", submitted: "2026-12-06", file: "token-audit-hamza.pdf", status: "submitted" },
   { id: "ss-5", assignmentId: "sa-2", student: "Fatima Noor", initials: "FN", accent: "#5B7D96", submitted: "2026-12-09", file: "docs-review-fatima.pdf", status: "submitted" },
 ];
 

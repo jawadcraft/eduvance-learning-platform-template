@@ -92,7 +92,7 @@ export default function InstructorProfilePage() {
         </div>
         <div className="profile-metric">
           <span>Lifetime earnings</span>
-          <strong>$48,210</strong>
+          <strong>Rs 48,210</strong>
           <em>80% share</em>
         </div>
       </div>

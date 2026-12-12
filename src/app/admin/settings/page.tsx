@@ -44,7 +44,7 @@ interface SettingsState {
 
 const initialSettings: SettingsState = {
   platformName: "EDUVANCE",
-  supportEmail: "support@eduvance.com",
+  supportEmail: "support@eduvance.pk",
   timezone: "UTC",
   language: "English (US)",
   maintenance: false,
@@ -57,14 +57,14 @@ const initialSettings: SettingsState = {
   certificateThreshold: 80,
   maxEnrollments: 12,
   gifting: true,
-  currency: "USD",
+  currency: "PKR",
   taxRate: 8,
   payoutSchedule: "Twice monthly",
   refundWindow: 14,
   payMethods: ["Card", "PayPal", "Bank transfer", "Institution invoice"],
   senderName: "EDUVANCE",
-  senderEmail: "hello@eduvance.com",
-  replyTo: "support@eduvance.com",
+  senderEmail: "hello@eduvance.pk",
+  replyTo: "support@eduvance.pk",
   digest: "Weekly",
   emailFooter: "You are receiving this because you have an EDUVANCE account.",
   enforce2fa: true,
@@ -371,7 +371,7 @@ export default function AdminSettingsPage() {
           <div className="card-body settings-fields">
             <SettingsRow title="Currency" description="All prices and invoices are issued in this currency." htmlFor="set-currency">
               <select id="set-currency" className="select" value={settings.currency} onChange={(event) => update("currency", event.target.value)}>
-                {["USD", "EUR", "GBP", "CAD"].map((currency) => (
+                {["PKR", "USD", "AED", "GBP"].map((currency) => (
                   <option key={currency} value={currency}>
                     {currency}
                   </option>

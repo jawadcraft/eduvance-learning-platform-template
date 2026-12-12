@@ -50,7 +50,7 @@ export function MarketingFooter() {
               teaching tools in one place.
             </p>
             <span className="margin-mark">
-              <span className="square" /> Est. 2019 · Online
+              <span className="square" /> Est. 2019 · Lahore, PK
             </span>
             <div className="footer-credit">
               <span>
@@ -89,7 +89,7 @@ export function MarketingFooter() {
           <Link href="/faq">Read the FAQ →</Link>
         </div>
         <div className="mkt-footer-bottom">
-          <p>© 2026 EDUVANCE. All rights reserved.</p>
+          <p>© 2026 EDUVANCE · Lahore, Pakistan. All rights reserved.</p>
           <div>
             <a href={GITHUB_URL} target="_blank" rel="noreferrer">
               GitHub
