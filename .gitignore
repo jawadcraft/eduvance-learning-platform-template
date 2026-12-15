@@ -7,3 +7,10 @@ build
 .DS_Store
 tsconfig.tsbuildinfo
 .next-export
+
+# --- standard ignores ---
+dist/
+.env
+.playwright-mcp/
+.git__nested_bak/
+*.tsbuildinfo

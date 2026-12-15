@@ -1,5 +1,8 @@
 # EDUVANCE · Free Open-Source LMS & Dashboard Template
 
+[![Download the complete source](https://img.shields.io/badge/Download-Complete_Source_Code-111111?style=flat-square&logo=github)](https://github.com/jawadcraft/eduvance-learning-platform-template/archive/refs/heads/main.zip)
+Prefer to browse the code? [Open the repository](https://github.com/jawadcraft/eduvance-learning-platform-template).
+
 A complete, premium learning management system and dashboard website built with **Next.js, TypeScript, React 19, and hand-written CSS**. Download it, run it, restyle it, or deploy it free on GitHub Pages.
 
 It is meant to be useful if you are looking for a **free LMS**, a **free dashboard template**, an **admin dashboard to download**, a **student portal**, an **education website template**, or a production-shaped **Next.js starter** with real pages instead of screenshots.
@@ -132,3 +135,11 @@ Course covers, journal covers, and editorial imagery are original assets created
 ## License
 
 MIT © 2026 Jawad Iftikhar. See [LICENSE](LICENSE). Use it, fork it, ship it, sell what you build with it.
+
+---
+
+## License and asset ownership
+
+The source code is MIT licensed - see [LICENSE](LICENSE).
+
+All custom resources - imagery, brand marks, editorial content and other original assets - are the property of Eduvance and are licensed by [Jawad Iftikhar](https://www.jawadiftikhar.com). They are not covered by the MIT license and may not be reused without written permission.

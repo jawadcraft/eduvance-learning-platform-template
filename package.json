@@ -22,19 +22,20 @@
   ],
   "author": "Jawad Iftikhar (https://www.jawadiftikhar.com)",
   "license": "MIT",
-  "homepage": "https://jawadiftikhar-dev.github.io/eduvance-learning-platform",
+  "homepage": "https://eduvance.jawadiftikhar.com/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jawadiftikhar-dev/eduvance-learning-platform.git"
+    "url": "git+https://github.com/jawadcraft/eduvance-learning-platform-template.git"
   },
   "bugs": {
-    "url": "https://github.com/jawadiftikhar-dev/eduvance-learning-platform/issues"
+    "url": "https://github.com/jawadcraft/eduvance-learning-platform-template/issues"
   },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "qa": "node scripts/qa.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",
