@@ -4,8 +4,8 @@ A complete, premium learning management system and dashboard website built with 
 
 It is meant to be useful if you are looking for a **free LMS**, a **free dashboard template**, an **admin dashboard to download**, a **student portal**, an **education website template**, or a production-shaped **Next.js starter** with real pages instead of screenshots.
 
-- **Live demo:** https://jawadiftikhar-dev.github.io/eduvance-learning-platform/
-- **Download / source:** https://github.com/jawadiftikhar-dev/eduvance-learning-platform
+- **Live demo:** https://eduvance.jawadiftikhar.com/
+- **Download / source:** https://github.com/jawadcraft/eduvance-learning-platform-template
 - **License:** MIT - free for personal and commercial use
 - **Author:** [Jawad Iftikhar](https://www.jawadiftikhar.com)
 
@@ -55,8 +55,8 @@ The public site also includes a dedicated search page at `/search`.
 ## Quick start
 
 ```bash
-git clone https://github.com/jawadiftikhar-dev/eduvance-learning-platform.git
-cd eduvance-learning-platform
+git clone https://github.com/jawadcraft/eduvance-learning-platform-template.git
+cd eduvance-learning-platform-template
 npm install
 npm run dev
 ```
@@ -77,9 +77,9 @@ The repository ships with a GitHub Actions workflow at `.github/workflows/deploy
 
 1. Fork or push the project to a public GitHub repository.
 2. In **Settings → Pages**, choose **GitHub Actions** as the source (the workflow can also enable it).
-3. Push to `main`. The workflow builds a static export with the correct base path and deploys it.
+3. Push to `main`. The workflow builds a static export and deploys it.
 
-The site is compiled with `output: "export"` only when `NEXT_STATIC_EXPORT=1` is set, so normal local development and server builds stay untouched. For a project page the base path is `/<repo-name>`; for a user site (`<user>.github.io`) leave `NEXT_BASE_PATH` empty.
+The site is compiled with `output: "export"` only when `NEXT_STATIC_EXPORT=1` is set, so normal local development and server builds stay untouched. This deployment is served on the custom domain `eduvance.jawadiftikhar.com` (its `CNAME` record points at `jawadcraft.github.io`), so no base path is used. If you deploy without a custom domain, set `NEXT_BASE_PATH` to `/<repo-name>` for a project page.
 
 ## Project structure
 

@@ -12,11 +12,10 @@ export const AUTHOR = {
   projects: "https://www.jawadiftikhar.com/projects",
 };
 
-export const GITHUB_OWNER = "jawadiftikhar-dev";
-export const REPO_NAME = "eduvance-learning-platform";
+export const GITHUB_OWNER = "jawadcraft";
+export const REPO_NAME = "eduvance-learning-platform-template";
 export const GITHUB_URL = `https://github.com/${GITHUB_OWNER}/${REPO_NAME}`;
-export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? `https://${GITHUB_OWNER}.github.io/${REPO_NAME}`;
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://eduvance.jawadiftikhar.com";
 
 /** Prefix for files in /public when the site is served from a GitHub Pages project path. */
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
