@@ -99,6 +99,7 @@ export function MarketingFooter() {
             <Link href="/about#terms">Terms</Link>
             <a href={`${GITHUB_URL}/blob/main/ASSET-LICENSES.md`} target="_blank" rel="noreferrer">Asset licenses</a>
             <a href="#top">Back to top ↑</a>
+                <a href="https://docs.jawadiftikhar.com/docs/eduvance.html">Documentation</a>
           </div>
         </div>
       </div>

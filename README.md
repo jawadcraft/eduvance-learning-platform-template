@@ -2,6 +2,7 @@
 
 [![Download the complete source](https://img.shields.io/badge/Download-Complete_Source_Code-111111?style=flat-square&logo=github)](https://github.com/jawadcraft/eduvance-learning-platform-template/archive/refs/heads/main.zip)
 Prefer to browse the code? [Open the repository](https://github.com/jawadcraft/eduvance-learning-platform-template).
+> **Full documentation:** [docs.jawadiftikhar.com/docs/eduvance.html](https://docs.jawadiftikhar.com/docs/eduvance.html) - setup, customisation, deployment and connecting real data.
 
 A complete, premium learning management system and dashboard website built with **Next.js, TypeScript, React 19, and hand-written CSS**. Download it, run it, restyle it, or deploy it free on GitHub Pages.
 
