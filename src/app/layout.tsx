@@ -49,7 +49,6 @@ export const metadata: Metadata = {
   creator: AUTHOR.name,
   publisher: AUTHOR.name,
   category: "Education",
-  alternates: { canonical: "/" },
   robots: {
     index: true,
     follow: true,
@@ -58,7 +57,6 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: SITE_URL,
     siteName: "EDUVANCE",
     title: "EDUVANCE · Free Open-Source LMS & Dashboard Template",
     description:
